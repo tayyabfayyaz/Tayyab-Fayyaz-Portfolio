@@ -1,95 +1,147 @@
 "use client";
-
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-// import { SparklesCore } from "@/components/magicui/sparkles";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Github, Linkedin, Twitter } from "lucide-react";
+import Link from "next/link";
 
-export default function ContactPage() {
-  const [message, setMessage] = useState("");
-  const [moodColor, setMoodColor] = useState("from-[#1f1c2c] to-[#928dab]");
+const ContactPage = () => {
+  const [status, setStatus] = useState("");
 
-  const detectMood = (text: string) => {
-    if (text.includes("thank") || text.includes("love")) {
-      return "from-green-600 to-emerald-400";
-    } else if (text.includes("help") || text.includes("urgent")) {
-      return "from-yellow-600 to-yellow-400";
-    } else if (text.includes("angry") || text.includes("bad")) {
-      return "from-red-600 to-pink-500";
-    } else {
-      return "from-[#1f1c2c] to-[#928dab]";
-    }
-  };
-
-  const handleMessageChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
-    const value = e.target.value;
-    setMessage(value);
-    setMoodColor(detectMood(value));
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setStatus("Sending...");
+    // Simulate form submission
+    await new Promise(resolve => setTimeout(resolve, 2000));
+    setStatus("Message sent successfully!");
   };
 
   return (
-    <main
-      className={`relative z-0 min-h-screen py-24 px-6 md:px-20 bg-gradient-to-br ${moodColor} transition-all duration-700`}
-    >
-      {/* Sparkles Background */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
-        {/* <SparklesCore
-          background="transparent"
-          minSize={0.4}
-          maxSize={1.2}
-          particleDensity={60}
-          className="w-full h-full"
-          particleColor="#ffffff"
-        /> */}
-      </div>
-
-      <div className="relative z-10 max-w-3xl mx-auto text-white space-y-14">
-        <motion.h1
-          className="text-4xl md:text-6xl font-bold text-center"
-          initial={{ opacity: 0, y: -30 }}
+    <div className="min-h-screen bg-background text-foreground">
+      <main className="container mx-auto px-4 py-16">
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="text-center mb-16"
         >
-          Let is Connect
-        </motion.h1>
-        <motion.p
-          className="text-center text-gray-200"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.2 }}
-        >
-          Have a project in mind, a collaboration idea, or just want to chat? Fill the form
-          below and I’ll get back to you!
-        </motion.p>
+          <h1 className="text-5xl font-bold tracking-tight">
+            Get in Touch
+          </h1>
+          <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
+            Have a project idea, a question, or just want to connect? Feel free to reach out.
+          </p>
+        </motion.div>
 
-        <motion.form
-          className="bg-white/10 backdrop-blur-md p-8 rounded-2xl shadow-2xl space-y-6"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
-        >
-          <div>
-            <label className="text-sm font-medium">Your Name</label>
-            <Input placeholder="John Doe" className="mt-2" />
-          </div>
-          <div>
-            <label className="text-sm font-medium">Your Email</label>
-            <Input type="email" placeholder="you@example.com" className="mt-2" />
-          </div>
-          <div>
-            <label className="text-sm font-medium">Your Message</label>
-            <Textarea
-              placeholder="Type your message..."
-              rows={5}
-              value={message}
-              onChange={handleMessageChange}
-              className="mt-2"
-            />
-          </div>
-          <Button className="w-full text-lg font-semibold">Send Message 🚀</Button>
-        </motion.form>
-      </div>
-    </main>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+          {/* Left Column - Contact Form */}
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="md:col-span-2"
+          >
+            <Card>
+              <CardHeader>
+                <CardTitle>Send me a message</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                      <label htmlFor="name" className="block text-sm font-medium text-muted-foreground">
+                        Your Name
+                      </label>
+                      <Input id="name" type="text" placeholder="John Doe" className="mt-1" required />
+                    </div>
+                    <div>
+                      <label htmlFor="email" className="block text-sm font-medium text-muted-foreground">
+                        Your Email
+                      </label>
+                      <Input id="email" type="email" placeholder="you@example.com" className="mt-1" required />
+                    </div>
+                  </div>
+                  <div>
+                    <label htmlFor="message" className="block text-sm font-medium text-muted-foreground">
+                      Message
+                    </label>
+                    <Textarea
+                      id="message"
+                      placeholder="Your message..."
+                      rows={6}
+                      className="mt-1"
+                      required
+                    />
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <Button type="submit" disabled={status === "Sending..."}>
+                      {status === "Sending..." ? "Sending..." : "Send Message"}
+                    </Button>
+                    {status && <p className="text-sm text-muted-foreground">{status}</p>}
+                  </div>
+                </form>
+              </CardContent>
+            </Card>
+          </motion.div>
+
+          {/* Right Column - Contact Info */}
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5, delay: 0.4 }}
+            className="space-y-8"
+          >
+            <Card>
+              <CardHeader>
+                <CardTitle>Contact Information</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div>
+                  <h3 className="font-semibold">Email</h3>
+                  <p className="text-muted-foreground">
+                    <a href="mailto:contact@example.com" className="hover:underline">
+                      contact@example.com
+                    </a>
+                  </p>
+                </div>
+                <div>
+                  <h3 className="font-semibold">Location</h3>
+                  <p className="text-muted-foreground">Remote / Planet Earth</p>
+                </div>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader>
+                <CardTitle>Follow Me</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="flex space-x-4">
+                  <Button variant="outline" size="icon" asChild>
+                    <Link href="#" target="_blank">
+                      <Github className="h-5 w-5" />
+                    </Link>
+                  </Button>
+                  <Button variant="outline" size="icon" asChild>
+                    <Link href="#" target="_blank">
+                      <Linkedin className="h-5 w-5" />
+                    </Link>
+                  </Button>
+                  <Button variant="outline" size="icon" asChild>
+                    <Link href="#" target="_blank">
+                      <Twitter className="h-5 w-5" />
+                    </Link>
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </motion.div>
+        </div>
+      </main>
+    </div>
   );
-}
+};
+
+export default ContactPage;

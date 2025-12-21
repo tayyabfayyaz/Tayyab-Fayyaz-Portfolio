@@ -1,72 +1,84 @@
 "use client";
 
-import Image from "next/image";
-import * as React from "react";
-import { AnimatedGridPattern } from "@/components/ui/animated-grid-pattern";
-import { TypingAnimation } from "@/components/ui/typing-animation";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
+import Image from "next/image";
+import Link from "next/link";
+import { AnimatedGridPattern } from "@/components/ui/animated-grid-pattern";
+import { Button } from "@/components/ui/button";
+
+const logos = [
+  { src: "/logos/nextjs.svg", alt: "Next.js" },
+  { src: "/logos/react.svg", alt: "React" },
+  { src: "/logos/typescript.svg", alt: "TypeScript" },
+  { src: "/logos/tailwind.svg", alt: "Tailwind CSS" },
+  { src: "/logos/framer-motion.svg", alt: "Framer Motion" },
+];
 
 const HeroSection = () => {
   return (
-    <section className="relative h-[700px] w-full overflow-hidden bg-background rounded-lg border p-8 md:p-20 flex items-center justify-center">
-      
-      {/* Background Animation */}
+    <section className="relative h-[700px] w-full overflow-hidden rounded-lg border bg-background p-8 md:p-20">
       <AnimatedGridPattern
-        numSquares={30}
+        numSquares={40}
         maxOpacity={0.1}
         duration={3}
         repeatDelay={1}
         className={cn(
           "[mask-image:radial-gradient(800px_circle_at_center,white,transparent)]",
-          "absolute inset-x-0 inset-y-[-30%] h-[200%] skew-y-12"
+          "absolute inset-x-0 inset-y-[-30%] h-[200%] skew-y-12",
         )}
       />
-
-      {/* Content */}
-      <div className="relative z-10 grid md:grid-cols-2 items-center gap-10 w-full max-w-7xl">
-        
-        {/* Left Section */}
+      <div className="relative z-10 flex h-full flex-col items-center justify-center text-center">
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="space-y-6 text-center md:text-left"
+          transition={{ duration: 0.8 }}
+          className="mb-8"
         >
-          <p className="text-base text-muted-foreground">👋 Welcome to My Portfolio</p>
-
-          <h1 className="text-4xl sm:text-5xl font-extrabold leading-tight text-foreground">
-            <TypingAnimation>I’m Tayyab Fayyaz</TypingAnimation>
+          <h1 className="text-5xl font-extrabold tracking-tight text-foreground sm:text-6xl md:text-7xl">
+            Creative Frontend Developer
           </h1>
-
-          <TypingAnimation className="text-md sm:text-lg text-muted-foreground max-w-xl mx-auto md:mx-0">
-            I’m a passionate software engineer crafting full-stack, AI-infused web experiences. Let’s turn ideas into innovation.
-          </TypingAnimation>
-
-          <div className="flex flex-col sm:flex-row justify-center md:justify-start gap-4 pt-4">
-            <button className="px-6 py-2 rounded-xl border border-gray-700 bg-gray-900 text-white hover:text-gray-700 hover:bg-transparent transition cursor-pointer">
-              Download CV
-            </button>
-            <button className="px-6 py-2 rounded-xl border border-gray-700 text-gray-700 hover:bg-gray-900 hover:text-white transition cursor-pointer">
-              Hire Me
-            </button>
-          </div>
+          <p className="mt-6 max-w-2xl text-lg text-muted-foreground md:text-xl">
+            I build beautiful, responsive, and highly animated web applications
+            that provide an engaging user experience.
+          </p>
         </motion.div>
 
-        {/* Right Section: Image */}
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-          className="flex justify-center"
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="flex flex-wrap items-center justify-center gap-6"
         >
-          <Image
-            src="/tayyab.png"
-            alt="Tayyab Fayyaz"
-            width={400}
-            height={400}
-            className="rounded-full shadow-2xl transition-transform duration-300 hover:scale-105"
-          />
+          {logos.map((logo, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 * index }}
+              whileHover={{ scale: 1.1, rotate: 5 }}
+              className="rounded-full bg-secondary p-4 shadow-lg"
+            >
+              <Image
+                src={logo.src}
+                alt={logo.alt}
+                width={48}
+                height={48}
+                className="h-12 w-12"
+              />
+            </motion.div>
+          ))}
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.8 }}
+          className="mt-10"
+        >
+          <Link href="/contact" passHref>
+            <Button size="lg">Let&apos;s Build Together</Button>
+          </Link>
         </motion.div>
       </div>
     </section>

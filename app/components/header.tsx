@@ -3,6 +3,7 @@
 import React from "react";
 import { FaGithub, FaLinkedin, FaTwitter, FaFacebook } from "react-icons/fa";
 import { motion } from "framer-motion";
+import { ThemeToggleButton } from "./theme_toggle_button";
 
 const navItems = [
   { label: "Home", href: "/" },
@@ -14,7 +15,10 @@ const navItems = [
 
 const socialLinks = [
   { icon: FaGithub, url: "https://github.com/tayyabfayyaz" },
-  { icon: FaLinkedin, url: "https://www.linkedin.com/in/tayyab-fayyaz-25757b277/" },
+  {
+    icon: FaLinkedin,
+    url: "https://www.linkedin.com/in/tayyab-fayyaz-25757b277/",
+  },
   { icon: FaTwitter, url: "https://twitter.com" },
   { icon: FaFacebook, url: "https://www.facebook.com/tayyab.fayyaz.3781" },
 ];
@@ -50,8 +54,8 @@ const Header: React.FC = () => {
           ))}
         </nav>
 
-        {/* Social Icons */}
-        <div className="flex space-x-4">
+        {/* Social Icons & Theme Toggle */}
+        <div className="flex items-center space-x-4">
           {socialLinks.map(({ icon: Icon, url }, idx) => (
             <motion.a
               key={idx}
@@ -64,6 +68,7 @@ const Header: React.FC = () => {
               <Icon size={20} />
             </motion.a>
           ))}
+          <ThemeToggleButton />
         </div>
       </div>
     </motion.header>

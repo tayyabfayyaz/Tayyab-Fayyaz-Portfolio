@@ -1,91 +1,151 @@
 "use client";
-
 import { motion } from "framer-motion";
-// import { SparklesCore } from "@/components/ui/sparkles-core";
-import { Card, CardContent } from "@/components/ui/card";
-import clsx from "clsx";
+import Image from "next/image";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
+import { Globe, File, Square } from "lucide-react";
 
-const timeline = [
-  {
-    year: "2018",
-    title: "First HTML Website",
-    description: "Started with a basic HTML/CSS portfolio. It had more passion than pixels.",
-  },
-  {
-    year: "2020",
-    title: "Web Design Course",
-    description: "Enrolled at Web Planner Institute. Discovered Tailwind and fell in love with UI/UX.",
-  },
-  {
-    year: "2022",
-    title: "Next.js + TypeScript Era",
-    description: "Built full-stack apps with modern frameworks. Learned state management and performance optimization.",
-  },
-  {
-    year: "2024",
-    title: "AI + Code",
-    description: "Started building agentic AI demos, NLP tools, and intelligent UI features using Python and LangChain.",
-  },
-  {
-    year: "2025",
-    title: "Tayyab Today",
-    description: "Combining design, logic, and AI to build the future of web experiences.",
-  },
+const skills = [
+  { name: "TypeScript", icon: "/logos/typescript.svg" },
+  { name: "React", icon: "/logos/react.svg" },
+  { name: "Next.js", icon: "/logos/nextjs.svg" },
+  { name: "Tailwind CSS", icon: "/logos/tailwind.svg" },
+  { name: "Framer Motion", icon: "/logos/framer-motion.svg" },
+  { name: "Python", icon: "/logos/python.svg" },
 ];
 
-export default function AboutPage() {
+const expertise = [
+  "Frontend Development",
+  "UI/UX Design",
+  "Full-Stack Architecture",
+  "Agentic AI",
+  "Web3",
+  "DevOps",
+];
+
+const AboutPage = () => {
   return (
-    <main className="relative overflow-hidden min-h-screen text-foreground px-6 md:px-20 py-20">
-
-      {/* 🔷 Gradient Background */}
-      <div
-        className={clsx(
-          "absolute inset-0 -z-10 bg-gradient-to-br from-[#0f0c29] via-[#302b63] to-[#24243e]",
-          "before:content-[''] before:absolute before:inset-0 before:bg-[url('/noise.svg')] before:opacity-10"
-        )}
-      />
-
-      {/* 📌 Page Title */}
-      <div className="relative z-10 mb-12 text-center">
-        <motion.h1
-          className="text-4xl md:text-6xl font-bold text-white"
+    <div className="min-h-screen bg-background text-foreground">
+      <main className="container mx-auto px-4 py-16">
+        <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
+          className="text-center mb-16"
         >
-          My Journey Through Code & Creativity
-        </motion.h1>
-        <motion.p
-          className="mt-4 text-lg text-gray-300"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.3, duration: 0.6 }}
-        >
-          A timeline from beginner HTML to AI tinkerer.
-        </motion.p>
-      </div>
+          <h1 className="text-5xl font-bold tracking-tight">
+            About Me
+          </h1>
+          <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
+            I am a passionate developer creating modern, performant, and delightful web experiences.
+          </p>
+        </motion.div>
 
-      {/* 🧾 Timeline */}
-      <div className="relative z-10 space-y-10 border-l border-muted pl-6">
-        {timeline.map((item, idx) => (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+          {/* Left Column - Profile */}
           <motion.div
-            key={idx}
-            className="group relative"
             initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: idx * 0.1 }}
-            viewport={{ once: true }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="md:col-span-1 space-y-8"
           >
-            <span className="absolute -left-[9px] top-2.5 h-4 w-4 rounded-full bg-purple-400 ring-2 ring-background" />
-            <Card className="bg-[#ffffff0c] border border-[#ffffff1a] backdrop-blur-md hover:scale-[1.01] transition-transform duration-300">
-              <CardContent className="py-5">
-                <h3 className="text-xl font-semibold text-white">{item.year} — {item.title}</h3>
-                <p className="text-gray-300 mt-2">{item.description}</p>
+            <Card>
+              <CardContent className="pt-6">
+                <div className="flex flex-col items-center">
+                  <Avatar className="w-32 h-32 mb-4">
+                    <AvatarImage src="/tayyab.png" alt="Tayyab" />
+                    <AvatarFallback>T</AvatarFallback>
+                  </Avatar>
+                  <h2 className="text-2xl font-semibold">Tayyab</h2>
+                  <p className="text-muted-foreground">Full-Stack Developer</p>
+                  <div className="flex space-x-2 mt-4">
+                    <Button variant="outline" size="icon" asChild>
+                      <Link href="#">
+                        <Globe className="h-4 w-4" />
+                      </Link>
+                    </Button>
+                    <Button variant="outline" size="icon" asChild>
+                      <Link href="#">
+                        <File className="h-4 w-4" />
+                      </Link>
+                    </Button>
+                    <Button variant="outline" size="icon" asChild>
+                      <Link href="#">
+                        <Square className="h-4 w-4" />
+                      </Link>
+                    </Button>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader>
+                <CardTitle>Expertise</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="flex flex-wrap gap-2">
+                  {expertise.map((item) => (
+                    <Badge key={item} variant="secondary">
+                      {item}
+                    </Badge>
+                  ))}
+                </div>
               </CardContent>
             </Card>
           </motion.div>
-        ))}
-      </div>
-    </main>
+
+          {/* Right Column - Bio & Skills */}
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5, delay: 0.4 }}
+            className="md:col-span-2 space-y-8"
+          >
+            <Card>
+              <CardHeader>
+                <CardTitle>My Journey</CardTitle>
+              </CardHeader>
+              <CardContent className="prose prose-invert max-w-none">
+                <p>
+                  My programming journey began in 2018 with a simple HTML & CSS website. This sparked a passion for creating beautiful and functional digital experiences. I quickly dove deeper, enrolling in a web design course where I fell in love with UI/UX principles and the power of frameworks like Tailwind CSS.
+                </p>
+                <p>
+                  By 2022, I was building full-stack applications with Next.js and TypeScript, focusing on performance and robust architecture. My curiosity then led me to the world of AI, and since 2024, I have been building agentic AI demos, NLP tools, and intelligent UI features.
+                </p>
+                <p>
+                  Today, I combine my skills in design, logic, and AI to build the next generation of web experiences. I am always eager to learn new technologies and take on challenging projects.
+                </p>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader>
+                <CardTitle>Core Skills</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                  {skills.map((skill) => (
+                    <div key={skill.name} className="flex items-center space-x-3">
+                      <Image
+                        src={skill.icon}
+                        alt={skill.name}
+                        width={24}
+                        height={24}
+                        className="w-6 h-6"
+                      />
+                      <span>{skill.name}</span>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </motion.div>
+        </div>
+      </main>
+    </div>
   );
-}
+};
+
+export default AboutPage;
